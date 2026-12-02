@@ -1,0 +1,79 @@
+
+.welcome {
+  margin: 10px 5px 20px;
+}
+
+.welcome h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.welcome p {
+  color: gray;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #3157d5, #6a85ed);
+  color: white;
+  border-radius: 18px;
+  text-align: center;
+  padding: 15px;
+}
+
+.balance-card p {
+  font-size: 16px;
+}
+
+.balance-card h1 {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.summary {
+  display: flex;
+  gap: 10px;
+}
+
+.summary ion-card {
+  flex: 1;
+  margin: 5px 0;
+  border-radius: 15px;
+}
+
+.income-card {
+  background: #e0f5e9;
+  color: #168447;
+}
+
+.expense-card {
+  background: #ffe5e5;
+  color: #d93636;
+}
+
+.summary ion-icon {
+  font-size: 26px;
+}
+
+.summary h2 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+ion-card {
+  border-radius: 15px;
+}
+
+ion-button {
+  margin-top: 20px;
+}
+
+.empty {
+  text-align: center;
+  color: gray;
+  padding: 15px;
+}
+
+ion-item {
+  --padding-start: 5px;
+}

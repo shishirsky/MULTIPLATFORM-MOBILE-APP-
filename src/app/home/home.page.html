@@ -1,0 +1,130 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Personal Expense Tracker</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="welcome">
+    <h2>Welcome Back! </h2>
+    <p>Manage your money smartly.</p>
+  </div>
+
+  <ion-card class="balance-card">
+    <ion-card-content>
+      <p>Total Balance</p>
+      <h1>₹{{ balance | number:'1.2-2' }}</h1>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="summary">
+
+    <ion-card class="income-card">
+      <ion-card-content>
+        <ion-icon name="trending-up-outline"></ion-icon>
+        <p>Total Income</p>
+        <h2>₹{{ income | number:'1.2-2' }}</h2>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="expense-card">
+      <ion-card-content>
+        <ion-icon name="trending-down-outline"></ion-icon>
+        <p>Total Expenses</p>
+        <h2>₹{{ expenses | number:'1.2-2' }}</h2>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Add Transaction</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-segment [(ngModel)]="type">
+        <ion-segment-button value="Income">
+          <ion-label>Income</ion-label>
+        </ion-segment-button>
+
+        <ion-segment-button value="Expense">
+          <ion-label>Expense</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-item>
+        <ion-label position="floating">Amount (₹)</ion-label>
+        <ion-input type="number" [(ngModel)]="amount"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Category</ion-label>
+        <ion-select [(ngModel)]="category">
+          @for (item of categories; track item) {
+            <ion-select-option [value]="item">
+              {{ item }}
+            </ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Description</ion-label>
+        <ion-input
+          [(ngModel)]="description"
+          placeholder="Enter description">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Date</ion-label>
+        <ion-input type="date" [(ngModel)]="date"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="addTransaction()">
+        Add Transaction
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Recent Transactions</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      @if (transactions.length === 0) {
+        <p class="empty">No transactions available.</p>
+      } @else {
+        @for (item of transactions; track item.id) {
+          <ion-item>
+            <ion-label>
+              <h2>{{ item.description }}</h2>
+              <p>{{ item.category }} | {{ item.date }}</p>
+            </ion-label>
+
+            <ion-text [color]="item.type === 'Income' ? 'success' : 'danger'">
+              {{ item.type === 'Income' ? '+' : '-' }} ₹{{ item.amount }}
+            </ion-text>
+
+            <ion-button
+  fill="solid"
+  color="danger"
+  size="small"
+  (click)="deleteTransaction(item.id)">
+  Delete
+</ion-button>
+          </ion-item>
+        }
+      }
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
